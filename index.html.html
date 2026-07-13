@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sociología · Guía de estudio</title>
+<style>
+  :root{
+    --bg:#f4f1fa;
+    --card:#ffffff;
+    --ink:#2b2540;
+    --muted:#6b6482;
+    --accent:#7c5cff;
+    --accent2:#ff6fa8;
+    --line:#e7e1f5;
+    --ok:#1f9d68;
+    --warn:#e08a00;
+    --shadow:0 6px 20px rgba(80,50,160,.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.62;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff;
+    padding:22px 18px 16px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    position:relative;
+    z-index:5;
+  }
+  header h1{margin:0;font-size:1.5rem;letter-spacing:.3px;}
+  header p{margin:6px 0 0;opacity:.92;font-size:.9rem;}
+  .tabs{
+    position:sticky;top:0;z-index:10;
+    display:flex;gap:6px;
+    background:rgba(244,241,250,.96);
+    backdrop-filter:blur(8px);
+    padding:10px 10px;
+    overflow-x:auto;
+    border-bottom:1px solid var(--line);
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto;
+    border:none;
+    background:#fff;
+    color:var(--muted);
+    font-size:.92rem;
+    font-weight:600;
+    padding:10px 15px;
+    border-radius:999px;
+    cursor:pointer;
+    white-space:nowrap;
+    box-shadow:var(--shadow);
+    transition:.18s;
+    font-family:inherit;
+  }
+  .tab.active{background:var(--accent);color:#fff;transform:translateY(-1px);}
+  main{max-width:820px;margin:0 auto;padding:16px 14px 90px;}
+  .panel{display:none;animation:fade .28s ease;}
+  .panel.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .intro{
+    font-size:.95rem;color:var(--muted);
+    background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:16px;
+    box-shadow:var(--shadow);border-left:4px solid var(--accent2);
+  }
+  .card{
+    background:var(--card);
+    border-radius:16px;
+    padding:16px 18px;
+    margin-bottom:14px;
+    box-shadow:var(--shadow);
+  }
+  .card h2{
+    margin:0 0 10px;font-size:1.15rem;color:var(--accent);
+    display:flex;align-items:center;gap:8px;
+  }
+  .card h3{margin:16px 0 6px;font-size:1rem;color:var(--accent2);}
+  .card p{margin:8px 0;}
+  .card ul{margin:8px 0;padding-left:22px;}
+  .card li{margin:6px 0;}
+  .tag{
+    display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;
+    letter-spacing:.5px;color:#fff;background:var(--accent);
+    padding:3px 9px;border-radius:999px;margin-bottom:6px;
+  }
+  .key{background:#f0ecff;border-radius:10px;padding:2px 7px;font-weight:600;color:var(--accent);}
+  .ejemplo{
+    background:linear-gradient(135deg,#fff5f9,#f3f0ff);
+    border-radius:12px;padding:12px 14px;margin:10px 0;
+    border-left:4px solid var(--accent2);
+  }
+  .ejemplo b{color:var(--accent2);}
+  .nota{
+    background:#fff7e6;border-left:4px solid var(--warn);
+    border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.92rem;
+  }
+  .nota b{color:var(--warn);}
+  .autor{
+    display:inline-block;font-size:.75rem;font-weight:700;color:#fff;
+    padding:2px 8px;border-radius:6px;margin-right:6px;
+  }
+  .a-comte{background:#3aa0ff;}
+  .a-durk{background:#1f9d68;}
+  .a-weber{background:#e08a00;}
+  .a-marx{background:#e0435a;}
+  .a-simon{background:#8a6cff;}
+  details{margin:8px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  summary{cursor:pointer;padding:10px 14px;font-weight:600;background:#faf8ff;list-style:none;}
+  summary::-webkit-details-marker{display:none;}
+  summary::before{content:"▸ ";color:var(--accent);}
+  details[open] summary::before{content:"▾ ";}
+  details .inner{padding:4px 14px 12px;}
+  .pill-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+  .pill{background:#f0ecff;color:var(--accent);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;}
+  .toTop{
+    position:fixed;right:16px;bottom:18px;z-index:20;
+    background:var(--accent);color:#fff;border:none;
+    width:46px;height:46px;border-radius:50%;font-size:1.2rem;
+    box-shadow:var(--shadow);cursor:pointer;opacity:0;pointer-events:none;transition:.25s;
+  }
+  .toTop.show{opacity:1;pointer-events:auto;}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px 0 30px;}
+  /* Quiz */
+  .q{margin:14px 0;padding-top:4px;border-top:1px solid var(--line);}
+  .q:first-of-type{border-top:none;}
+  .q .pregunta{font-weight:600;margin:10px 0 8px;}
+  .q .pregunta span{color:var(--accent);}
+  .opts{display:flex;flex-direction:column;gap:8px;}
+  .opt{
+    text-align:left;font-family:inherit;font-size:.95rem;
+    background:#faf8ff;border:2px solid var(--line);color:var(--ink);
+    border-radius:12px;padding:11px 14px;cursor:pointer;transition:.15s;
+  }
+  .opt:hover{border-color:var(--accent);}
+  .opt:disabled{cursor:default;}
+  .opt.correcta{background:#e6f7ef;border-color:var(--ok);color:#0f7a4d;font-weight:600;}
+  .opt.incorrecta{background:#fdeaed;border-color:#e0435a;color:#b02135;}
+  .feedback{margin:8px 0 2px;font-size:.9rem;padding:8px 12px;border-radius:10px;display:none;}
+  .feedback.show{display:block;}
+  .feedback.bien{background:#e6f7ef;color:#0f7a4d;}
+  .feedback.mal{background:#fdeaed;color:#b02135;}
+  .scorebox{
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+    border-radius:14px;padding:14px 16px;margin:16px 0;text-align:center;
+    font-weight:600;display:none;
+  }
+  .scorebox.show{display:block;}
+  .scorebox .big{font-size:1.6rem;display:block;margin-bottom:4px;}
+  .btn{
+    font-family:inherit;font-weight:600;font-size:.95rem;cursor:pointer;
+    background:var(--accent);color:#fff;border:none;border-radius:12px;
+    padding:11px 18px;margin-top:6px;box-shadow:var(--shadow);
+  }
+  .btn.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent);}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📖 Sociología</h1>
+  <p>La ciencia de la crisis · Guía de estudio</p>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="resumen">📄 Resumen</button>
+  <button class="tab" data-tab="ideas">💡 Ideas clave</button>
+  <button class="tab" data-tab="completo">📚 Completo</button>
+  <button class="tab" data-tab="facil">🧠 Fácil + ejemplos</button>
+  <button class="tab" data-tab="quiz">✅ Autoevaluación</button>
+</nav>
+
+<main>
+
+<!-- ================= RESUMEN ================= -->
+<section class="panel active" id="resumen">
+  <div class="intro">Un vistazo corto para tener la idea general en 2 minutos.</div>
+
+  <div class="card">
+    <span class="tag">De qué trata</span>
+    <h2>🌍 ¿De qué trata todo esto?</h2>
+    <p>La <b>sociología</b> es la ciencia que estudia <b>cómo funciona la sociedad</b>: cómo vivimos juntos, por qué actuamos como actuamos y por qué la sociedad influye en nosotros aunque no nos demos cuenta.</p>
+    <p>Nació en Europa a fines del <b>siglo XIX</b> como respuesta a dos grandes crisis que cambiaron el mundo: la <span class="key">Revolución Francesa</span> (cambio político y social) y la <span class="key">Revolución Industrial</span> (cambio económico y tecnológico). Por eso se la llama <b>"ciencia de la crisis"</b>: aparece para entender un mundo que se estaba dando vuelta.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">En pocas líneas</span>
+    <h2>📝 El resumen</h2>
+    <p>Con la industrialización, mucha gente dejó el campo y se fue a la ciudad a trabajar en las fábricas. Vivían en la miseria (<b>pauperismo</b>), las familias se rompían y aparecieron protestas como el <b>ludismo</b>. A todos esos problemas nuevos se los llamó la <b>"cuestión social"</b>.</p>
+    <p>Al mismo tiempo, la <b>ciencia y la razón</b> reemplazaron a la religión como forma de explicar el mundo (<b>secularización</b>). En ese clima nace la sociología para estudiar científicamente a la nueva sociedad.</p>
+    <p>Sus grandes pensadores clásicos fueron:</p>
+    <ul>
+      <li><b>Saint-Simon y Comte</b> → el <b>positivismo</b>: la sociedad se estudia con ciencia, buscando <b>orden y progreso</b>.</li>
+      <li><b>Durkheim</b> → los <b>hechos sociales</b> y la <b>conciencia colectiva</b>: la sociedad nos moldea desde afuera.</li>
+      <li><b>Weber</b> → la <b>acción social</b> y la <b>jaula de hierro</b>: por qué actuamos y cómo las reglas nos encierran.</li>
+      <li><b>Marx</b> → la <b>lucha de clases</b>: la economía divide a la sociedad en burguesía y proletariado.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= IDEAS CLAVE ================= -->
+<section class="panel" id="ideas">
+  <div class="intro">Las ideas principales en formato de repaso rápido. Ideal para memorizar antes de que te pregunten.</div>
+
+  <div class="card">
+    <h2>🎯 Ideas principales</h2>
+    <ul>
+      <li><b>Sociología = ciencia de la crisis.</b> Nace de la Revolución Francesa + Revolución Industrial.</li>
+      <li><b>Cuestión social:</b> el nombre que se le dio a todos los problemas de la industrialización (pobreza, familias rotas, malas condiciones).</li>
+      <li><b>Pauperismo:</b> pobreza extrema; la cara más visible de la cuestión social.</li>
+      <li><b>Ludismo:</b> obreros que rompían las máquinas porque las culpaban de la pérdida de empleos.</li>
+      <li><b>Secularización:</b> la ciencia y la razón le ganan lugar a la religión.</li>
+      <li><b>Deshumanización del trabajo:</b> el obrero se vuelve "una pieza más de la máquina".</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>👤 Los autores en una frase</h2>
+    <p><span class="autor a-simon">Saint-Simon</span> El progreso se comprueba con ciencia. Etapas: feudal → transición → industrial.</p>
+    <p><span class="autor a-comte">Comte</span> Fundador de la sociología. La sociedad es como un organismo. Busca <b>orden y progreso</b>. 3 estadios: teológico → metafísico → positivo.</p>
+    <p><span class="autor a-durk">Durkheim</span> Los <b>hechos sociales</b> nos condicionan desde afuera. Conciencia colectiva, solidaridad mecánica/orgánica, tipos de suicidio.</p>
+    <p><span class="autor a-weber">Weber</span> 4 tipos de <b>acción social</b>. La <b>jaula de hierro</b> de la burocracia. Rol y status.</p>
+    <p><span class="autor a-marx">Marx</span> La <b>economía</b> es la base de todo. Estructura/superestructura, burguesía vs proletariado, <b>lucha de clases</b> = motor de la historia.</p>
+  </div>
+
+  <div class="card">
+    <h2>🔑 Conceptos que no te pueden faltar</h2>
+    <div class="pill-list">
+      <span class="pill">Positivismo</span>
+      <span class="pill">Empirismo</span>
+      <span class="pill">Hecho social</span>
+      <span class="pill">Conciencia colectiva</span>
+      <span class="pill">Solidaridad mecánica</span>
+      <span class="pill">Solidaridad orgánica</span>
+      <span class="pill">Acción social</span>
+      <span class="pill">Jaula de hierro</span>
+      <span class="pill">Burocracia</span>
+      <span class="pill">Rol y status</span>
+      <span class="pill">Estructura / Superestructura</span>
+      <span class="pill">Lucha de clases</span>
+      <span class="pill">Ideología</span>
+      <span class="pill">Dignidad</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPLETO ================= -->
+<section class="panel" id="completo">
+  <div class="intro">Explicación completa y ordenada de <b>todo</b> el tema. Esto es lo que podés desarrollar si la profe te dice "contame todo lo que sabés".</div>
+
+  <div class="card">
+    <h2>1 · La sociología, ciencia de la crisis</h2>
+    <p>La sociología nace en un <b>momento de crisis</b>, a partir de dos grandes revoluciones:</p>
+    <ul>
+      <li><b>Revolución Francesa:</b> cambio de paradigma <b>político y social</b>.</li>
+      <li><b>Revolución Industrial:</b> cambio de paradigma <b>económico y tecnológico</b>.</li>
+    </ul>
+    <p>Los <b>burgueses</b> habían acumulado dinero gracias al comercio y las actividades económicas, pero <b>no tenían el poder político</b> que sí tenían la nobleza y el rey. Por eso impulsan la Revolución Francesa. Con la <b>Declaración de los Derechos del Hombre y del Ciudadano</b> se reconoce el derecho a la <b>propiedad privada</b>, y desde entonces se establece que debe gobernar <b>la ley y no el rey</b>.</p>
+    <p><b>Comte y Saint-Simon</b> son los primeros en pensar estos cambios. Antes la gente vivía en el campo con la familia unida; con la industrialización las familias <b>emigran a la ciudad</b> buscando oportunidades. Se construyen fábricas rodeadas de barrios obreros. Pero al desarmarse la vida del campo, la <b>familia</b> —primera institución social— se rompe: los padres pasan a ser obreros que ganan muy poco, muchos mueren de hambre y hasta los niños terminan trabajando en las fábricas. Como decían: "si la familia falla, falla todo". Este derrumbe es lo que los empuja a pensar la sociedad.</p>
+  </div>
+
+  <div class="card">
+    <h2>2 · La cuestión social</h2>
+    <p>La <b>"cuestión social"</b> es el nombre que se empezó a usar para agrupar <b>todos los problemas surgidos</b> con la industrialización.</p>
+    <div class="nota"><b>Ojo (dato corregido):</b> el término "cuestión social" se difunde en el <b>siglo XIX</b>, junto con la industrialización (el borrador decía siglo XVII, pero eso es un error de tipeo). Convie­ne aclararlo por si te preguntan.</div>
+    <h3>Pauperismo</h3>
+    <p>Fue la situación de <b>pobreza extrema</b> que afectó a gran parte de la población durante la industrialización. Se caracterizaba por la miseria, las malas condiciones de vida, las enfermedades y la falta de recursos básicos. Es la <b>manifestación más evidente</b> de la cuestión social.</p>
+    <h3>Ludismo</h3>
+    <p>Movimiento de trabajadores ingleses de comienzos del <b>siglo XIX</b> que <b>culpaban a las máquinas</b> por la pérdida de empleos y los bajos salarios. Como protesta, los obreros <b>rompían las máquinas</b> de las fábricas.</p>
+  </div>
+
+  <div class="card">
+    <h2>3 · Modernidad y expansión del capitalismo</h2>
+    <p>Desde el <b>siglo XVI</b>, Europa expandió su poder por gran parte del mundo gracias al crecimiento del capitalismo, el comercio y la navegación. Esto dio origen al <b>colonialismo</b>: los países europeos conquistaban territorios para obtener <b>materias primas</b>.</p>
+    <p>En el <b>siglo XIX</b>, los avances en las fábricas, los transportes y las comunicaciones hicieron que muchos vieran al mundo como un lugar de <b>progreso constante</b>. Pero también surgieron <b>críticas al capitalismo</b>: las máquinas y el trabajo repetitivo hacían que los obreros perdieran autonomía y se sintieran "una parte más de la máquina". A esto se lo llama <b>deshumanización del trabajo</b>.</p>
+  </div>
+
+  <div class="card">
+    <h2>4 · Secularización y desacralización del mundo</h2>
+    <p>Con la modernidad, la <b>ciencia y la razón</b> pasaron a ser más importantes que la <b>religión</b> para explicar el mundo. Las personas empezaron a confiar en el progreso y los avances científicos, mientras muchas creencias y costumbres antiguas perdían importancia.</p>
+    <p>En este contexto surge la <b>sociología</b>: una ciencia creada para estudiar los cambios, los problemas y el funcionamiento de la nueva <b>sociedad industrial</b>. Nació en Europa a fines del siglo XIX buscando comprender cómo funcionaban la nueva sociedad, el mercado y el Estado. Sus autores clásicos: <b>Max Weber, Émile Durkheim, Karl Marx y Georg Simmel</b>.</p>
+  </div>
+
+  <div class="card">
+    <h2>5 · <span class="autor a-simon">Saint-Simon</span> y el positivismo</h2>
+    <p>Su idea central es el <b>positivismo</b>: la ciencia y la razón deben estar <b>por encima</b> de la religión y las creencias antiguas. Para él, el <b>progreso</b> es algo que se puede <b>comprobar científicamente</b>. Distinguió tres etapas de la historia:</p>
+    <ul>
+      <li><b>Etapa feudal:</b> había orden (todos seguían al rey) pero <b>no había progreso</b>.</li>
+      <li><b>Etapa de transición:</b> tiempo de cambios políticos y desorden, como ocurrió con la Revolución Francesa.</li>
+      <li><b>Etapa industrial:</b> la etapa ideal, donde el <b>orden y el progreso van juntos</b>, porque el ser humano adquirió conocimientos médicos y tecnológicos y usa la ciencia como guía.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>6 · <span class="autor a-comte">Auguste Comte</span>, fundador de la sociología</h2>
+    <p>Comte fue el <b>creador de la sociología</b> y quería que fuera una ciencia tan seria como la biología o la física. Pensaba que la sociedad funciona como un <b>organismo vivo</b>, donde cada grupo cumple una <b>función</b> para mantener el orden. Le daba importancia al <b>orden y el progreso</b>: la sociedad debe avanzar sin perder la estabilidad. Propuso estudiarla desde dos aspectos: cómo se <b>mantiene el orden</b> y cómo <b>cambia y progresa</b>.</p>
+    <h3>Los tres estadios de Comte</h3>
+    <ul>
+      <li><b>Estadio teológico:</b> se explica todo por la <b>imaginación</b> y la voluntad de dioses o seres sobrenaturales. No se basa en observar la realidad, sino en creer. Asociado a épocas de guerra y conflicto.</li>
+      <li><b>Estadio metafísico:</b> la humanidad se aleja de los dioses pero todavía no llega a la ciencia. Fase crítica donde se busca entender las cosas con <b>ideas abstractas</b> o conceptos filosóficos, buscando explicaciones "absolutas".</li>
+      <li><b>Estadio positivo:</b> el estadio definitivo. La humanidad deja la imaginación y se centra en la <b>observación</b>. El conocimiento se basa solo en lo que se puede probar, tocar y sentir (<b>empirismo</b>). El objetivo es hallar <b>leyes fijas</b> que expliquen los fenómenos sociales y naturales.</li>
+    </ul>
+    <h3>Características del positivismo</h3>
+    <p>La única forma de obtener conocimiento real es el <b>empirismo</b>: todo lo que puede ser observado, medido, tocado o comprobado. Rechaza cualquier opinión que no esté respaldada por certezas. El objetivo final es alcanzar <b>leyes universales e invariables</b>, como las de las ciencias naturales.</p>
+  </div>
+
+  <div class="card">
+    <h2>7 · <span class="autor a-durk">Émile Durkheim</span></h2>
+    <h3>Hechos sociales</h3>
+    <p>Es <b>todo lo que rodea a una persona</b> y existe <b>antes</b> que ella: maneras de actuar, pensar y sentir que vienen de la sociedad. Nos <b>atraviesan</b> y nos influyen, incluso nos <b>presionan</b> aunque no nos demos cuenta. Para Durkheim la identidad es en parte un "producto" social (es hasta cierto punto predecible).</p>
+    <h3>Conciencia colectiva</h3>
+    <p>Es el conjunto de <b>ideas, valores y creencias que comparte una sociedad</b>, una especie de "mente social" que se va construyendo y <b>direcciona nuestras decisiones</b>. El <b>castigo</b> nace de ahí: nos <b>une</b> como grupo, porque queremos vivir en paz y orden, y cuando alguien rompe una norma queremos que se lo sancione.</p>
+    <h3>Formas de solidaridad</h3>
+    <ul>
+      <li><b>Solidaridad mecánica:</b> sociedades <b>simples</b>, personas muy parecidas entre sí que comparten los mismos valores.</li>
+      <li><b>Solidaridad orgánica:</b> sociedades <b>grandes y modernas</b>, con trabajos distintos; la unión se basa en que <b>todos se necesitan entre sí</b>.</li>
+    </ul>
+    <h3>La noción del castigo</h3>
+    <p>¿Por qué se castiga? Para que el culpable "pague", como venganza pública... pero Durkheim propone que <b>no castiguemos por venganza sino por prevención</b>. El castigo viene de la conciencia colectiva y funciona como un <b>recordatorio</b> de lo que está bien y lo que está mal. También dice que las personas buscan la <b>felicidad</b> (metas, objetivos) y, cuando no la alcanzan, se frustran; a veces perseguimos cosas inalcanzables. La felicidad es más justa cuando <b>aceptamos lo que nos rodea y lo que tenemos</b>.</p>
+    <h3>El suicidio (4 tipos)</h3>
+    <ul>
+      <li><b>Egoísta:</b> por un <b>aislamiento excesivo</b> del individuo respecto de la sociedad (el "ermitaño"). La angustia le gana a la razón y lleva a la depresión.</li>
+      <li><b>Altruista:</b> por estar <b>demasiado integrado</b> a un grupo. La persona pone al grupo por encima de sí misma y cree que sacrificarse es un <b>deber u honor</b>.</li>
+      <li><b>Anómico:</b> por <b>ausencia de normas o límites</b>. Sin límites la persona aspira siempre a más y nunca se siente satisfecha; genera frustración y desorientación. Ocurre en <b>crisis o grandes cambios</b>.</li>
+      <li><b>Fatalista:</b> cuando las <b>normas oprimen</b> demasiado; la sociedad regula tanto que la persona no puede pertenecer ni adaptarse.</li>
+    </ul>
+    <p>Durkheim mostró que la <b>cantidad de suicidios varía según el grupo social</b>: no son hechos únicos ni puramente individuales, lo que prueba que la <b>sociedad influye</b> en cómo pensamos, sentimos y actuamos.</p>
+  </div>
+
+  <div class="card">
+    <h2>8 · Dignidad</h2>
+    <p>Es el <b>valor que tiene toda persona por el simple hecho de ser persona</b>. No depende de si tiene plata, éxito o de lo que haga. <b>Todos nacemos con dignidad</b>: no se gana ni se pierde, pero una falta de respeto "nos achica".</p>
+    <ul>
+      <li><b>Dignidad como límite:</b> hay cosas que <b>no podemos hacer aunque sean legales</b>, porque dañan la dignidad de las personas (por ejemplo, humillar).</li>
+      <li><b>Kant:</b> las personas <b>no tienen precio, tienen dignidad</b>; no pueden ser reemplazadas ni tratadas como objetos.</li>
+      <li><b>Freire:</b> relaciona <b>educación y dignidad</b>: la educación ayuda a pensar y cuestionar la realidad; una persona educada puede defender sus derechos y su dignidad.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>9 · <span class="autor a-weber">Max Weber</span></h2>
+    <h3>Acción social</h3>
+    <p>Es toda acción que hace el ser humano con un <b>fin o una intención</b>. Weber distingue cuatro tipos:</p>
+    <ul>
+      <li><b>Tradicional:</b> por <b>costumbre o hábito</b>, "porque siempre se hizo así".</li>
+      <li><b>Afectiva:</b> guiada por <b>sentimientos o emociones</b>, sin pensar demasiado en las consecuencias.</li>
+      <li><b>Racional con arreglo a fines:</b> la persona piensa y elige el <b>mejor medio</b> para lograr un objetivo. Lo que importa es el <b>resultado</b>.</li>
+      <li><b>Racional con arreglo a valores:</b> la persona actúa según sus <b>principios o valores</b>, aunque no obtenga beneficio o incluso salga perdiendo.</li>
+    </ul>
+    <h3>Jaula de hierro</h3>
+    <p>Explica cómo la sociedad puede hacer que las personas se sientan <b>atrapadas por las reglas y la burocracia</b> (la forma de organizar las instituciones mediante reglas y procedimientos). Weber habla de "jaula" porque tantas reglas hacen que la gente sienta que <b>no es completamente libre</b>: las normas, leyes y presiones sociales son como <b>barrotes</b>. Algunos no se pueden cambiar, pero otros sí (como nuestras decisiones y la importancia que les damos). No podemos eliminarlas todas, pero sí <b>decidir cómo enfrentarlas</b>.</p>
+    <h3>Rol y status</h3>
+    <ul>
+      <li><b>Status:</b> la <b>posición o lugar</b> que ocupa una persona en la sociedad o en un grupo; hace que sea más o menos valorada (estudiante, médico, etc.).</li>
+      <li><b>Rol:</b> el <b>papel o función</b> que cumple según su posición; es el conjunto de <b>obligaciones y expectativas</b> que los demás esperan. Tenemos muchos roles a la vez y cambian según el grupo o la situación.</li>
+    </ul>
+    <p>Dentro de cada rol hay normas:</p>
+    <ul>
+      <li><b>Comportamientos exigidos:</b> los que se deben hacer sí o sí.</li>
+      <li><b>Comportamientos permitidos:</b> los que pueden hacerse pero no son obligatorios.</li>
+      <li><b>Comportamientos no permitidos:</b> los prohibidos, que pueden tener sanciones o castigos.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>10 · <span class="autor a-marx">Karl Marx</span></h2>
+    <p>Marx pensaba que las sociedades <b>no funcionan por casualidad</b>, sino que están organizadas según la <b>economía</b>: quién produce, quién trabaja y quién tiene el dinero. Para él la economía es la <b>base de toda la sociedad</b>: si cambia la economía, cambia la sociedad. Distinguía dos partes:</p>
+    <ul>
+      <li><b>Estructura (base económica):</b> los recursos naturales, la tecnología, las máquinas, las fábricas, el trabajo, el capital y las <b>relaciones</b> entre los dueños de los medios de producción y los que trabajan.</li>
+      <li><b>Superestructura:</b> todo lo que se construye <b>sobre</b> esa base: el Estado, las leyes, la religión, la escuela, la cultura, las ideas y creencias. Según Marx, la superestructura ayuda a <b>mantener</b> el sistema económico existente.</li>
+    </ul>
+    <h3>Clases sociales</h3>
+    <ul>
+      <li><b>Burguesía:</b> dueños del capital; poseen fábricas, empresas, tierras y máquinas, y contratan trabajadores.</li>
+      <li><b>Proletariado:</b> no tiene fábricas ni capital, solo su <b>fuerza de trabajo</b>; para vivir debe venderla a la burguesía a cambio de un salario.</li>
+    </ul>
+    <h3>Lucha de clases</h3>
+    <p>Entre burguesía y proletariado siempre hay conflicto porque tienen <b>intereses opuestos</b>: la burguesía quiere ganar cada vez más; los trabajadores, mejores salarios y condiciones. A ese enfrentamiento lo llamó <b>lucha de clases</b>, y dijo que es el <b>motor de la historia</b>: gracias a esos conflictos las sociedades cambian.</p>
+    <h3>Ideología</h3>
+    <p>Muchas veces las personas <b>aceptan las ideas de quienes tienen el poder</b>. Esas ideas se transmiten por la escuela, la religión, los medios de comunicación, las leyes y el Estado. A eso Marx lo llamó <b>ideología</b>.</p>
+    <h3>¿Qué pensaba del progreso?</h3>
+    <p>Criticaba la idea de que el progreso fuera siempre bueno y ordenado. Decía que el progreso del capitalismo produce <b>ganadores y perdedores, ricos y pobres, y conflictos entre clases</b>. Por eso afirmaba que el progreso es <b>contradictorio</b>: beneficia a unos y perjudica a otros.</p>
+  </div>
+</section>
+
+<!-- ================= FÁCIL ================= -->
+<section class="panel" id="facil">
+  <div class="intro">Lo mismo pero <b>con palabras simples y ejemplos de la vida real</b> para entenderlo de verdad. Tocá cada tema para desplegarlo. 👇</div>
+
+  <div class="card">
+    <h2>🧠 Explicado fácil, con ejemplos</h2>
+
+    <details open>
+      <summary>¿Qué es la sociología?</summary>
+      <div class="inner">
+        <p>Imaginá que sos un pez. El pez no se da cuenta de que está en el agua, porque el agua está en todos lados y siempre estuvo ahí. Bueno, <b>nosotros somos el pez y la sociedad es el agua</b>: nos rodea, nos moldea y casi ni la notamos.</p>
+        <p>La sociología es la ciencia que estudia esa "agua": <b>por qué vivimos como vivimos y por qué actuamos como actuamos</b> cuando estamos con otros.</p>
+        <div class="ejemplo"><b>Ejemplo:</b> nadie te obliga por ley a saludar con un beso al llegar a una casa, ni a hacer silencio en un velorio, ni a vestirte de cierta forma para una entrevista. Pero igual lo hacés. ¿Por qué? Porque <b>la sociedad te enseñó esas reglas invisibles</b>. Estudiar eso es hacer sociología.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary>¿Por qué "ciencia de la crisis"?</summary>
+      <div class="inner">
+        <p>La sociología aparece cuando el mundo se estaba <b>dando vuelta</b> por dos revoluciones:</p>
+        <ul>
+          <li><b>Revolución Francesa</b> → cambió la <b>política</b>: se dejó de obedecer al rey y se pasó a obedecer a las leyes.</li>
+          <li><b>Revolución Industrial</b> → cambió la <b>economía</b>: aparecieron las fábricas y las máquinas.</li>
+        </ul>
+        <div class="ejemplo"><b>Ejemplo:</b> es como cuando en un grupo de amigos, de golpe, cambian todas las reglas: se pelean, se arma un quilombo y nadie sabe cómo seguir. En ese caos aparece alguien que dice "pará, tratemos de <b>entender qué está pasando</b>". Esa persona sería la sociología: nace del caos para entenderlo.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary>La "cuestión social" (pauperismo y ludismo)</summary>
+      <div class="inner">
+        <p>Con las fábricas, las familias dejaron el campo y se fueron a la ciudad esperando una vida mejor. Pero se encontraron con sueldos miserables, enfermedades y hasta niños trabajando. A ese conjunto de problemas nuevos se lo llamó <b>"cuestión social"</b>.</p>
+        <p><b>Pauperismo</b> = pobreza extrema. Era la parte más visible del problema.</p>
+        <p><b>Ludismo</b> = los obreros veían que las máquinas los dejaban sin trabajo, entonces las <b>rompían</b> para protestar.</p>
+        <div class="ejemplo"><b>Ejemplo del ludismo (versión actual):</b> es como si en un supermercado pusieran cajas automáticas y los cajeros, con bronca por quedarse sin laburo, fueran y rompieran las máquinas. No odiaban la tecnología en sí: odiaban <b>quedarse sin trabajo por culpa de ella</b>.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Deshumanización del trabajo</summary>
+      <div class="inner">
+        <p>En la fábrica el obrero hacía siempre <b>el mismo movimiento</b> todo el día, sin pensar, como si él mismo fuera parte de la máquina. Perdía su autonomía y su humanidad.</p>
+        <div class="ejemplo"><b>Ejemplo:</b> pensá en alguien en una línea de montaje que durante 10 horas solo <b>aprieta el mismo tornillo</b>, una y otra vez. No decide nada, no crea nada, no ve el producto terminado. Se siente un <b>engranaje más</b>, no una persona. Eso es la deshumanización del trabajo.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Secularización</summary>
+      <div class="inner">
+        <p>Antes, cuando pasaba algo (una peste, una tormenta) la gente decía "es un castigo de Dios". Con la modernidad se empezó a <b>buscar explicaciones científicas</b> en vez de religiosas. La ciencia le fue ganando terreno a la religión.</p>
+        <div class="ejemplo"><b>Ejemplo:</b> si hoy te enfermás, no vas a un templo a pedir perdón: vas al médico, que te hace estudios y te da un remedio comprobado. Ese cambio de mirada —de la fe a la ciencia— es la <b>secularización</b>.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="autor a-simon">Saint-Simon</span> y <span class="autor a-comte">Comte</span>: el positivismo</summary>
+      <div class="inner">
+        <p><b>Positivismo</b> = solo es conocimiento verdadero lo que se puede <b>observar, medir y comprobar</b> (a eso se le dice <b>empirismo</b>). Las opiniones o creencias sin pruebas, no valen.</p>
+        <p>Comte es el <b>fundador</b> de la sociología. Decía que la sociedad es como un <b>cuerpo humano</b>: cada parte (cada grupo) cumple una función para que todo funcione. Y buscaba dos cosas juntas: <b>orden y progreso</b>.</p>
+        <p>Los <b>3 estadios de Comte</b> son las tres etapas del pensamiento humano:</p>
+        <ul>
+          <li><b>Teológico</b> → "lo explico con dioses". (Creer)</li>
+          <li><b>Metafísico</b> → "lo explico con ideas abstractas". (Filosofar)</li>
+          <li><b>Positivo</b> → "lo explico con pruebas". (Comprobar)</li>
+        </ul>
+        <div class="ejemplo"><b>Ejemplo con un trueno:</b><br>• Etapa <b>teológica</b>: "truena porque los dioses están enojados". 😨<br>• Etapa <b>metafísica</b>: "truena por una fuerza o esencia oculta de la naturaleza". 🤔<br>• Etapa <b>positiva</b>: "truena porque una descarga eléctrica calienta el aire; lo medimos y lo comprobamos". ⚡✅<br>Ese recorrido de la humanidad —de creer a comprobar— son los tres estadios.</div>
+        <p class="nota"><b>Dato:</b> el lema "Orden y Progreso" de la bandera de Brasil viene justamente de las ideas de Comte. Un buen dato para dejar pensando a la profe. 😉</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="autor a-durk">Durkheim</span>: los hechos sociales</summary>
+      <div class="inner">
+        <p>Un <b>hecho social</b> es una regla o forma de actuar que <b>ya existía antes de que vos nacieras</b>, viene de afuera y te <b>presiona</b> para que la cumplas, aunque no te des cuenta.</p>
+        <div class="ejemplo"><b>Ejemplo:</b> el idioma español. Vos no lo inventaste: ya existía. Naciste y te lo "impusieron". Y si querés comunicarte, <b>no te queda otra que usarlo</b>. Nadie te apunta con un arma, pero la presión social te obliga. Eso es un hecho social. Otros ejemplos: la moda, los horarios, saludar, hacer fila.</div>
+        <p><b>Conciencia colectiva</b> = la "mente" compartida del grupo: los valores y creencias que todos tenemos en común y que guían lo que está bien y lo que está mal.</p>
+        <div class="ejemplo"><b>Ejemplo:</b> cuando alguien maltrata a un animal, casi todos sentimos rechazo <b>al mismo tiempo</b>. Nadie se puso de acuerdo, pero esa reacción común es la conciencia colectiva funcionando. Y el <b>castigo al que lo hizo nos une</b>, porque todos queremos vivir en orden.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="autor a-durk">Durkheim</span>: solidaridad mecánica y orgánica</summary>
+      <div class="inner">
+        <p>Son las dos formas en que una sociedad se mantiene unida:</p>
+        <ul>
+          <li><b>Mecánica</b> → grupos chicos y parecidos, unidos porque <b>piensan igual</b>.</li>
+          <li><b>Orgánica</b> → sociedades grandes y variadas, unidas porque <b>se necesitan entre sí</b>.</li>
+        </ul>
+        <div class="ejemplo"><b>Solidaridad mecánica:</b> un pueblito chico donde todos tienen las mismas costumbres, la misma religión y se conocen entre todos. Están unidos porque <b>son iguales</b>.<br><br><b>Solidaridad orgánica:</b> una gran ciudad como Buenos Aires. El panadero, el médico, el colectivero y el profe son <b>todos distintos</b>, pero se necesitan unos a otros: el médico necesita pan, el panadero necesita el colectivo, etc. Están unidos porque <b>se complementan</b>, como los órganos de un cuerpo.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="autor a-durk">Durkheim</span>: los 4 tipos de suicidio</summary>
+      <div class="inner">
+        <p>Durkheim demostró algo impactante: incluso algo tan personal como el suicidio <b>depende de la sociedad</b>. Distinguió 4 tipos según cuánto está la persona conectada a las normas y al grupo:</p>
+        <ul>
+          <li><b>Egoísta</b> → demasiado <b>aislado</b> (poca conexión con la gente).</li>
+          <li><b>Altruista</b> → demasiado <b>integrado</b> (se sacrifica por el grupo).</li>
+          <li><b>Anómico</b> → <b>faltan normas</b> (todo cambia, nada alcanza).</li>
+          <li><b>Fatalista</b> → <b>sobran normas</b> (la sociedad te ahoga).</li>
+        </ul>
+        <div class="ejemplo"><b>Ejemplos:</b><br>• <b>Egoísta:</b> una persona muy sola, sin amigos ni familia, que se encierra hasta que la angustia le gana.<br>• <b>Altruista:</b> un soldado que se sacrifica por sus compañeros porque cree que es su <b>deber y su honor</b>.<br>• <b>Anómico:</b> alguien que en una crisis económica lo pierde todo de golpe; se queda sin reglas ni rumbo y no sabe cómo seguir.<br>• <b>Fatalista:</b> una persona atrapada en una vida con reglas tan estrictas y opresivas que siente que <b>nunca podrá escapar</b>.</div>
+        <p>Conclusión de Durkheim: como la <b>cantidad</b> de suicidios cambia según el grupo social, queda claro que <b>la sociedad influye</b> en cómo pensamos, sentimos y actuamos.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Dignidad (Kant y Freire)</summary>
+      <div class="inner">
+        <p><b>Dignidad</b> = el valor que tenés por el solo hecho de ser persona. No se compra, no se gana y no se pierde, tengas plata o no.</p>
+        <div class="ejemplo"><b>Kant lo explicaba así:</b> las cosas tienen <b>precio</b> (podés cambiar un celular por otro igual), pero las personas tienen <b>dignidad</b> (no se pueden reemplazar ni tratar como objetos). Un jefe que trata a un empleado como una herramienta descartable está ignorando su dignidad.</div>
+        <div class="ejemplo"><b>Freire</b> decía que la <b>educación da dignidad</b>: una persona que aprende a pensar y a cuestionar puede <b>defender sus derechos</b>. Ejemplo: alguien que conoce sus derechos laborales no deja que lo exploten; el que no los conoce, sí.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="autor a-weber">Weber</span>: los 4 tipos de acción social</summary>
+      <div class="inner">
+        <p>Weber dice que toda acción humana tiene una <b>intención</b>, y las clasifica en 4. Miralo con un solo ejemplo: <b>¿por qué vas a la escuela?</b></p>
+        <ul>
+          <li><b>Tradicional</b> (por costumbre): "voy porque siempre fui, es lo normal".</li>
+          <li><b>Afectiva</b> (por emoción): "voy porque me encanta ver a mis amigos".</li>
+          <li><b>Racional con arreglo a fines</b> (por resultado): "voy porque necesito el título para conseguir un buen trabajo". Elijo el mejor medio para mi objetivo.</li>
+          <li><b>Racional con arreglo a valores</b> (por principios): "voy porque <b>creo</b> que educarse es lo correcto, aunque no me diera ningún beneficio".</li>
+        </ul>
+        <div class="ejemplo"><b>Otro ejemplo, dar plata a alguien en la calle:</b><br>• Tradicional: lo hago porque en mi familia siempre se hizo.<br>• Afectiva: lo hago porque me dio pena y me emocioné.<br>• Fines: lo hago para que la gente me vea generoso.<br>• Valores: lo hago porque creo que ayudar está bien, aunque nadie me vea.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="autor a-weber">Weber</span>: la jaula de hierro</summary>
+      <div class="inner">
+        <p>La sociedad moderna funciona con muchísimas <b>reglas y trámites</b> (eso es la <b>burocracia</b>). Weber dice que a veces esas reglas nos aprietan tanto que nos sentimos en una <b>jaula</b>, poco libres. Las normas son los "barrotes".</p>
+        <div class="ejemplo"><b>Ejemplo:</b> ¿alguna vez tuviste que hacer un trámite y te pidieron un papel, para el que necesitabas otro papel, para el que necesitabas hacer otra fila...? Te sentís atrapado en un sistema del que no podés salir. Esa sensación de estar <b>preso de las reglas</b> es la jaula de hierro.</div>
+        <p>Lo bueno: Weber dice que no podemos romper todos los barrotes, pero <b>sí podemos decidir cómo enfrentarlos</b>. Tenemos algo de libertad para elegir nuestra actitud.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Rol y status</summary>
+      <div class="inner">
+        <p><b>Status</b> = tu <b>posición</b> (quién sos en el grupo). <b>Rol</b> = lo que se <b>espera</b> que hagas por esa posición.</p>
+        <div class="ejemplo"><b>Ejemplo:</b> "médico" es un <b>status</b> (una posición valorada). El <b>rol</b> del médico es curar, atender bien, guardar el secreto profesional. Si un médico atiende mal, la sociedad lo critica porque <b>no cumplió su rol</b>.</div>
+        <p>Y todos tenemos <b>varios roles a la vez</b> que cambian según dónde estemos.</p>
+        <div class="ejemplo"><b>Ejemplo:</b> la misma persona, en un mismo día, es <b>hija</b> (en su casa), <b>estudiante</b> (en el cole), <b>amiga</b> (con el grupo) y <b>empleada</b> (en el trabajo). Cada rol tiene comportamientos distintos: lo que hacés con tus amigos no es lo mismo que hacés frente a tu jefe.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="autor a-marx">Marx</span>: clases y lucha de clases</summary>
+      <div class="inner">
+        <p>Para Marx, lo que manda en la sociedad es la <b>economía</b>: <b>quién tiene la plata y quién trabaja</b>. Divide todo en dos clases:</p>
+        <ul>
+          <li><b>Burguesía</b> → los <b>dueños</b> (de fábricas, empresas, máquinas). Contratan gente.</li>
+          <li><b>Proletariado</b> → los <b>trabajadores</b>, que solo tienen su fuerza de trabajo y la venden por un sueldo.</li>
+        </ul>
+        <div class="ejemplo"><b>Ejemplo:</b> el <b>dueño</b> de una cadena de locales de ropa es la burguesía. Los <b>empleados</b> que atienden y cosen son el proletariado. El dueño quiere pagar lo menos posible para ganar más; los empleados quieren ganar más y trabajar mejor. Ese choque de intereses es la <b>lucha de clases</b>.</div>
+        <p>Marx decía que esa lucha es el <b>"motor de la historia"</b>: gracias a esos conflictos, las sociedades cambian con el tiempo.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="autor a-marx">Marx</span>: estructura, superestructura e ideología</summary>
+      <div class="inner">
+        <p>Marx imagina la sociedad como un <b>edificio</b>:</p>
+        <ul>
+          <li><b>Estructura</b> = los <b>cimientos</b> = la economía (fábricas, trabajo, dinero, quién es dueño de qué).</li>
+          <li><b>Superestructura</b> = todo lo que se construye <b>arriba</b> = las leyes, la escuela, la religión, la cultura, las ideas.</li>
+        </ul>
+        <p>Y dice algo picante: la superestructura está hecha para <b>defender a los que tienen el poder</b>. A las ideas que nos meten para que aceptemos el sistema sin quejarnos las llamó <b>ideología</b>.</p>
+        <div class="ejemplo"><b>Ejemplo de ideología:</b> la frase "si sos pobre es porque no te esforzaste lo suficiente". Marx diría que esa idea es <b>ideología</b>: hace que el pobre se eche la culpa a sí mismo en vez de cuestionar el sistema, y así los poderosos siguen tranquilos.</div>
+        <div class="ejemplo"><b>Sobre el progreso:</b> Marx no creía que el progreso fuera bueno para todos. Ejemplo: una fábrica súper moderna produce muchísimo (progreso), pero deja a cientos de trabajadores en la calle. Por eso decía que el progreso es <b>contradictorio</b>: hay <b>ganadores y perdedores</b> al mismo tiempo.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary>🎓 Cierre para tu profe</summary>
+      <div class="inner">
+        <p>Si tenés que resumir todo en una idea, decí esto:</p>
+        <p class="ejemplo">"La <b>sociología</b> nació en un momento de <b>crisis</b> (las revoluciones Francesa e Industrial) para entender los problemas de la nueva sociedad, la <b>cuestión social</b>. Cada autor la miró distinto: <b>Comte</b> con el orden y el progreso (positivismo), <b>Durkheim</b> mostrando que la sociedad nos moldea desde afuera (hechos sociales), <b>Weber</b> analizando por qué actuamos y cómo las reglas nos encierran (jaula de hierro), y <b>Marx</b> explicando que la economía divide a la sociedad en clases que están en conflicto (lucha de clases)."</p>
+        <p>Con eso mostrás que entendiste <b>el hilo completo</b>, no solo datos sueltos. ¡Éxitos! 🍀</p>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="panel" id="quiz">
+  <div class="intro">Practicá antes de la clase. Primero <b>opción múltiple</b> (te corrige al toque y te explica), y al final <b>preguntas para desarrollar</b> como te tomaría la profe. 💪</div>
+
+  <div class="card">
+    <h2>✅ Opción múltiple</h2>
+    <div id="quizContainer"></div>
+    <div class="scorebox" id="scoreBox"><span class="big" id="scoreBig"></span><span id="scoreMsg"></span></div>
+    <button class="btn ghost" id="resetQuiz" style="display:none;">🔄 Volver a intentar</button>
+  </div>
+
+  <div class="card">
+    <h2>✍️ Preguntas para desarrollar</h2>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:0;">Respondelas en voz alta o por escrito. Tocá "Ver una respuesta modelo" para comparar.</p>
+
+    <details>
+      <summary>1. ¿Por qué se dice que la sociología es la "ciencia de la crisis"?</summary>
+      <div class="inner"><p>Porque nace en un momento de profunda crisis y cambio: las revoluciones <b>Francesa</b> (cambio político y social) e <b>Industrial</b> (cambio económico y tecnológico). Estas revoluciones rompieron el orden antiguo y crearon una sociedad nueva llena de problemas (la cuestión social), y la sociología aparece justamente para <b>entender y estudiar</b> esa sociedad en crisis.</p></div>
+    </details>
+
+    <details>
+      <summary>2. ¿Qué es la "cuestión social" y cuáles fueron sus manifestaciones?</summary>
+      <div class="inner"><p>Es el nombre que se le dio a <b>todos los problemas surgidos con la industrialización</b>. Sus manifestaciones principales fueron el <b>pauperismo</b> (pobreza extrema, miseria, enfermedades, falta de recursos) y el <b>ludismo</b> (obreros que rompían las máquinas porque las culpaban de la pérdida de empleos y los bajos salarios). También la ruptura de la familia obrera y la deshumanización del trabajo.</p></div>
+    </details>
+
+    <details>
+      <summary>3. Explicá los tres estadios de Comte con un ejemplo.</summary>
+      <div class="inner"><p><b>Teológico:</b> se explica todo por dioses o seres sobrenaturales (creer). <b>Metafísico:</b> se explica por ideas abstractas o filosóficas (razonar sin comprobar). <b>Positivo:</b> se explica solo con lo observable y comprobable (empirismo). Ejemplo con un trueno: primero "los dioses están enojados", después "una fuerza oculta de la naturaleza", y finalmente "una descarga eléctrica que se puede medir y comprobar".</p></div>
+    </details>
+
+    <details>
+      <summary>4. ¿Qué es un hecho social según Durkheim? Dá un ejemplo.</summary>
+      <div class="inner"><p>Es una forma de actuar, pensar o sentir que <b>existe fuera del individuo</b>, viene de la sociedad (ya estaba antes de que nacieras) y ejerce sobre él una <b>presión</b>, aunque no se dé cuenta. Ejemplo: el <b>idioma</b> —no lo elegiste ni lo inventaste, pero estás obligado a usarlo para comunicarte—. Otros: la moda, los saludos, los horarios, hacer fila.</p></div>
+    </details>
+
+    <details>
+      <summary>5. Diferenciá solidaridad mecánica y orgánica.</summary>
+      <div class="inner"><p><b>Mecánica:</b> propia de sociedades simples y chicas, donde las personas se parecen y comparten los mismos valores; la unión viene de <b>ser iguales</b> (ej.: un pueblo pequeño). <b>Orgánica:</b> propia de sociedades grandes y modernas, con trabajos muy distintos; la unión viene de que todos <b>se necesitan entre sí</b>, como los órganos de un cuerpo (ej.: una gran ciudad).</p></div>
+    </details>
+
+    <details>
+      <summary>6. Nombrá y explicá los 4 tipos de suicidio de Durkheim.</summary>
+      <div class="inner"><p><b>Egoísta:</b> por aislamiento excesivo (poca integración). <b>Altruista:</b> por integración excesiva, se sacrifica por el grupo como un deber. <b>Anómico:</b> por falta de normas o límites (típico de crisis y grandes cambios). <b>Fatalista:</b> por exceso de normas que oprimen. La conclusión clave: como la cantidad de suicidios varía según el grupo social, <b>la sociedad influye</b> en algo tan personal.</p></div>
+    </details>
+
+    <details>
+      <summary>7. Explicá los 4 tipos de acción social de Weber con ejemplos.</summary>
+      <div class="inner"><p><b>Tradicional:</b> por costumbre ("siempre se hizo así"). <b>Afectiva:</b> por emoción o sentimiento. <b>Racional con arreglo a fines:</b> elijo el mejor medio para lograr un objetivo (importa el resultado). <b>Racional con arreglo a valores:</b> actúo según mis principios, aunque no gane nada o salga perdiendo. Ejemplo (ir a la escuela): por costumbre / porque me gusta ver amigos / para conseguir el título / porque creo que educarse es lo correcto.</p></div>
+    </details>
+
+    <details>
+      <summary>8. ¿Qué es la jaula de hierro de Weber?</summary>
+      <div class="inner"><p>Es la idea de que la sociedad moderna, con tantas reglas y <b>burocracia</b>, hace que las personas se sientan <b>atrapadas y poco libres</b>, como en una jaula cuyos barrotes son las normas, leyes y presiones sociales. No podemos eliminarlas todas, pero sí <b>decidir cómo enfrentarlas</b>.</p></div>
+    </details>
+
+    <details>
+      <summary>9. Explicá estructura, superestructura y lucha de clases en Marx.</summary>
+      <div class="inner"><p>Para Marx la <b>economía es la base de todo</b>. La <b>estructura</b> es la base económica (fábricas, trabajo, capital, y las relaciones entre dueños y trabajadores). La <b>superestructura</b> es lo que se construye encima: Estado, leyes, religión, escuela, cultura e ideas, y sirve para <b>mantener</b> el sistema económico. Existen dos clases: <b>burguesía</b> (dueños del capital) y <b>proletariado</b> (venden su fuerza de trabajo). El conflicto permanente entre ellas por intereses opuestos es la <b>lucha de clases</b>, que Marx llamó el <b>"motor de la historia"</b>.</p></div>
+    </details>
+
+    <details>
+      <summary>10. ¿Qué es la dignidad? Relacionala con Kant y Freire.</summary>
+      <div class="inner"><p>Es el <b>valor que tiene toda persona por el solo hecho de ser persona</b>; no se gana ni se pierde, no depende del dinero ni del éxito. <b>Kant:</b> las personas no tienen precio, tienen dignidad; no pueden ser reemplazadas ni tratadas como objetos. <b>Freire:</b> la educación da dignidad, porque una persona que aprende a pensar y cuestionar puede defender sus derechos.</p></div>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<button class="toTop" id="toTop" aria-label="Ir arriba">↑</button>
+
+<footer>Guía de estudio · Sociología · basada en tu apunte</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(t=>{
+    t.addEventListener('click',()=>{
+      tabs.forEach(x=>x.classList.remove('active'));
+      panels.forEach(p=>p.classList.remove('active'));
+      t.classList.add('active');
+      document.getElementById(t.dataset.tab).classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll',()=>{
+    if(window.scrollY>350){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+  });
+  toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  /* ===== Quiz ===== */
+  const preguntas = [
+    { q:"¿A partir de qué dos revoluciones nace la sociología?",
+      opts:["La Rusa y la Americana","La Francesa y la Industrial","La Verde y la Digital","La Científica y la Religiosa"],
+      correcta:1, exp:"La Francesa (cambio político-social) y la Industrial (cambio económico-tecnológico)." },
+    { q:"El pauperismo se refiere a…",
+      opts:["El movimiento que rompía máquinas","La pobreza extrema durante la industrialización","El estudio científico de la sociedad","La expansión del capitalismo"],
+      correcta:1, exp:"El pauperismo es la pobreza extrema: la manifestación más evidente de la cuestión social." },
+    { q:"El ludismo consistía en…",
+      opts:["Adorar a las máquinas","Obreros que rompían las máquinas como protesta","Un partido político burgués","Una corriente religiosa"],
+      correcta:1, exp:"Los obreros culpaban a las máquinas por la pérdida de empleos y las rompían para protestar." },
+    { q:"¿Quién es considerado el fundador de la sociología?",
+      opts:["Karl Marx","Max Weber","Auguste Comte","Émile Durkheim"],
+      correcta:2, exp:"Comte fundó la sociología y quería que fuera tan seria como la biología o la física." },
+    { q:"El orden correcto de los tres estadios de Comte es:",
+      opts:["Positivo → Metafísico → Teológico","Teológico → Metafísico → Positivo","Metafísico → Teológico → Positivo","Feudal → Transición → Industrial"],
+      correcta:1, exp:"Teológico (dioses) → Metafísico (ideas abstractas) → Positivo (observación y pruebas)." },
+    { q:"El positivismo sostiene que el conocimiento real solo viene de…",
+      opts:["La fe religiosa","La imaginación","Lo que se puede observar y comprobar (empirismo)","Las opiniones personales"],
+      correcta:2, exp:"Positivismo = empirismo: solo vale lo observable, medible y comprobable." },
+    { q:"Un 'hecho social' según Durkheim es algo que…",
+      opts:["Inventa cada individuo libremente","Existe fuera de la persona y la presiona","Solo pasa en el campo","No influye en la conducta"],
+      correcta:1, exp:"El hecho social es externo al individuo, ya existía antes y ejerce presión (ej.: el idioma)." },
+    { q:"La solidaridad orgánica es propia de…",
+      opts:["Sociedades chicas donde todos son iguales","Sociedades grandes donde todos se necesitan entre sí","Grupos religiosos","La etapa feudal"],
+      correcta:1, exp:"Orgánica = sociedades modernas con trabajos distintos, unidas porque se complementan." },
+    { q:"El suicidio ANÓMICO se produce por…",
+      opts:["Exceso de aislamiento","Exceso de integración al grupo","Ausencia de normas o límites","Exceso de normas que oprimen"],
+      correcta:2, exp:"Anómico = falta de normas; típico de crisis y grandes cambios. (El fatalista es por exceso de normas.)" },
+    { q:"Ir a la escuela 'porque necesito el título para conseguir trabajo' es una acción…",
+      opts:["Tradicional","Afectiva","Racional con arreglo a fines","Racional con arreglo a valores"],
+      correcta:2, exp:"Racional con arreglo a fines: elijo el mejor medio para lograr un objetivo; importa el resultado." },
+    { q:"La 'jaula de hierro' de Weber hace referencia a…",
+      opts:["Una cárcel real","Sentirse atrapado por las reglas y la burocracia","La lucha de clases","La conciencia colectiva"],
+      correcta:1, exp:"Las normas y la burocracia son 'barrotes' que nos hacen sentir poco libres." },
+    { q:"Para Marx, la 'estructura' de la sociedad es…",
+      opts:["La religión y la cultura","La base económica (trabajo, capital, fábricas)","El Estado y las leyes","La escuela"],
+      correcta:1, exp:"La estructura es la base económica; la superestructura (leyes, religión, escuela) se construye encima." },
+    { q:"En Marx, el proletariado es la clase que…",
+      opts:["Posee las fábricas y contrata gente","Solo tiene su fuerza de trabajo y la vende por un salario","Gobierna con el rey","No trabaja"],
+      correcta:1, exp:"El proletariado vende su fuerza de trabajo a la burguesía (los dueños del capital)." },
+    { q:"Marx llamó 'motor de la historia' a…",
+      opts:["El progreso tecnológico","La religión","La lucha de clases","La conciencia colectiva"],
+      correcta:2, exp:"La lucha de clases entre burguesía y proletariado es, para Marx, el motor del cambio social." },
+    { q:"Según Kant, las personas…",
+      opts:["Tienen precio y se pueden reemplazar","Tienen dignidad y no son objetos","Valen según su dinero","Pierden dignidad si fracasan"],
+      correcta:1, exp:"Kant: las cosas tienen precio, las personas tienen dignidad; no se reemplazan ni son objetos." }
+  ];
+
+  const cont = document.getElementById('quizContainer');
+  const scoreBox = document.getElementById('scoreBox');
+  const scoreBig = document.getElementById('scoreBig');
+  const scoreMsg = document.getElementById('scoreMsg');
+  const resetBtn = document.getElementById('resetQuiz');
+  let respondidas = 0, aciertos = 0;
+
+  function armarQuiz(){
+    cont.innerHTML=''; respondidas=0; aciertos=0;
+    scoreBox.classList.remove('show'); resetBtn.style.display='none';
+    preguntas.forEach((p,i)=>{
+      const div=document.createElement('div');
+      div.className='q';
+      const pre=document.createElement('div');
+      pre.className='pregunta';
+      pre.innerHTML='<span>'+(i+1)+'.</span> '+p.q;
+      div.appendChild(pre);
+      const opts=document.createElement('div');
+      opts.className='opts';
+      p.opts.forEach((o,j)=>{
+        const b=document.createElement('button');
+        b.className='opt'; b.textContent=o;
+        b.addEventListener('click',()=>elegir(div,opts,fb,p,j,b));
+        opts.appendChild(b);
+      });
+      div.appendChild(opts);
+      const fb=document.createElement('div');
+      fb.className='feedback';
+      div.appendChild(fb);
+      cont.appendChild(div);
+    });
+  }
+
+  function elegir(div,opts,fb,p,j,btn){
+    if(div.dataset.done) return;
+    div.dataset.done='1'; respondidas++;
+    const botones=opts.querySelectorAll('.opt');
+    botones.forEach(b=>b.disabled=true);
+    botones[p.correcta].classList.add('correcta');
+    if(j===p.correcta){
+      aciertos++;
+      fb.className='feedback bien show';
+      fb.innerHTML='✅ ¡Correcto! '+p.exp;
+    }else{
+      btn.classList.add('incorrecta');
+      fb.className='feedback mal show';
+      fb.innerHTML='❌ Casi. '+p.exp;
+    }
+    if(respondidas===preguntas.length) mostrarScore();
+  }
+
+  function mostrarScore(){
+    const total=preguntas.length;
+    scoreBig.textContent=aciertos+' / '+total;
+    let msg;
+    const pct=aciertos/total;
+    if(pct===1) msg='¡Perfecto! Te sabés todo. 🏆';
+    else if(pct>=0.8) msg='¡Muy bien! Estás casi lista. 💪';
+    else if(pct>=0.6) msg='Bien, pero repasá los que fallaste. 📖';
+    else msg='Volvé a leer las pestañas y probá de nuevo. 🌱';
+    scoreMsg.textContent=msg;
+    scoreBox.classList.add('show');
+    resetBtn.style.display='inline-block';
+    scoreBox.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+
+  resetBtn.addEventListener('click',()=>{armarQuiz();window.scrollTo({top:0,behavior:'smooth'});});
+  armarQuiz();
+</script>
+
+</body>
+</html>
